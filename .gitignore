@@ -5,3 +5,4 @@ dist-ssr
 .DS_Store
 .wrangler
 tsconfig.tsbuildinfo
+build.log
