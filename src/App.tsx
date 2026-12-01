@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 
 const FEATURES: { icon: string; title: string; body: string; color: string }[] = [
   {
@@ -73,15 +73,26 @@ const RELEASE_URL = "https://github.com/arcane-D7/micontrol/releases/latest";
 const REPO_URL = "https://github.com/arcane-D7/micontrol";
 
 function ThemeToggle() {
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    const attr = document.documentElement.getAttribute("data-theme");
-    if (attr === "light" || attr === "dark") return attr;
-    return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-  });
+  const theme = useSyncExternalStore(
+    (onStoreChange) => {
+      const observer = new MutationObserver(onStoreChange);
+      observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"],
+      });
+      return () => observer.disconnect();
+    },
+    () => {
+      const attr = document.documentElement.getAttribute("data-theme");
+      if (attr === "light" || attr === "dark") return attr;
+      return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    },
+    // Server/prerender snapshot: the theme defaults to dark via CSS.
+    () => "dark",
+  );
 
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
     document.documentElement.setAttribute("data-theme", next);
   };
 
@@ -161,7 +172,7 @@ export default function App() {
           <div className="container">
             <div className="section-head">
               <p className="eyebrow">01 / What it does</p>
-              <h2 id="features-title">Everything the vendor app didn't give you.</h2>
+              <h2 id="features-title">Everything the vendor app didn&#39;t give you.</h2>
               <p>
                 miControl talks to the embedded controller and driver stack directly, so the
                 controls are real, not cosmetic.
@@ -230,7 +241,7 @@ export default function App() {
               <p className="eyebrow">03 / Under the hood</p>
               <h2 id="how-title">How miControl actually reaches the hardware.</h2>
               <p>
-                Xiaomi's stock tooling locks hardware control behind a proprietary service. We
+                Xiaomi&#39;s stock tooling locks hardware control behind a proprietary service. We
                 reverse engineered the whole chain so miControl can speak to it directly, safely
                 and locally.
               </p>
@@ -242,7 +253,7 @@ export default function App() {
                 <p>
                   The embedded controller exposes command and status windows in physical memory
                   at <code>0xFE0B0F00</code> and <code>0xFE0B0F01</code>, plus a 120-byte sensor
-                  region at <code>0xFE0B0F08</code>. Access goes through the Xiaomi driver's
+                  region at <code>0xFE0B0F08</code>. Access goes through the Xiaomi driver&#39;s
                   IOCTLs (<code>0x22E000</code> read, <code>0x22E004</code> write) so no raw
                   kernel mapping is needed.
                 </p>
@@ -253,7 +264,7 @@ export default function App() {
                 <p>
                   The stock <code>IoTService.exe</code> is a LocalSystem service that proxies
                   EC RAM reads and writes for the driver. miControl ships a clean-room Rust
-                  replacement that passes the driver's process-name and path checks and exposes
+                  replacement that passes the driver&#39;s process-name and path checks and exposes
                   the same capability over a local named pipe.
                 </p>
               </article>
@@ -324,7 +335,7 @@ export default function App() {
                   miControl targets Xiaomi notebooks, developed and tested on a Xiaomi
                   Notebook Pro 14 (2026, Intel Core Ultra + Arc). Hardware access depends on the
                   Xiaomi EC driver and IoT service being present. If your model works (or
-                  doesn't), issues and PRs are welcome.
+                  doesn&#39;t), issues and PRs are welcome.
                 </p>
               </details>
               <details>
