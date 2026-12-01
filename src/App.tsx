@@ -134,38 +134,49 @@ export default function App() {
       <main id="top">
         {/* ── Hero ─────────────────────────────────────────────────── */}
         <section className="hero">
-          <div className="container">
-            <p className="eyebrow">Windows hardware control for Xiaomi laptops</p>
-            <h1>
-              Your Xiaomi laptop, <span className="accent">under your control</span>.
-            </h1>
-            <p className="hero-lede">
-              miControl is a free, open-source Windows manager for Xiaomi laptops: custom fan
-              curves, battery charge thresholds, display brightness and HDR, audio, keyboard
-              backlight, touchpad, EC RAM access, driver management and system info, all in one
-              privacy-first app.
-            </p>
-            <div className="hero-actions">
-              <a className="btn btn-primary" href={RELEASE_URL}>
-                Download v0.2.20
-              </a>
-              <a className="btn btn-ghost" href={REPO_URL}>
-                View on GitHub
-              </a>
-            </div>
-            <p className="hero-meta">
-              <span>
-                <strong>MIT</strong> licensed
-              </span>
-              <span>
-                <strong>No telemetry</strong>, no accounts
-              </span>
-              <span>
-                <strong>Windows 10/11</strong>, Xiaomi notebooks
-              </span>
-            </p>
-          </div>
-        </section>
+                  <div className="container hero-grid">
+                    <div className="hero-copy">
+                      <p className="eyebrow">Windows hardware control for Xiaomi laptops</p>
+                      <h1>
+                        Your Xiaomi laptop, <span className="accent">under your control</span>.
+                      </h1>
+                      <p className="hero-lede">
+                        miControl is a free, open-source Windows manager for Xiaomi laptops: custom fan
+                        curves, battery charge thresholds, display brightness and HDR, audio, keyboard
+                        backlight, touchpad, EC RAM access, driver management and system info, all in one
+                        privacy-first app.
+                      </p>
+                      <div className="hero-actions">
+                        <a className="btn btn-primary" href={RELEASE_URL}>
+                          Download v0.2.20
+                        </a>
+                        <a className="btn btn-ghost" href={REPO_URL}>
+                          View on GitHub
+                        </a>
+                      </div>
+                      <p className="hero-meta">
+                        <span>
+                          <strong>MIT</strong> licensed
+                        </span>
+                        <span>
+                          <strong>No telemetry</strong>, no accounts
+                        </span>
+                        <span>
+                          <strong>Windows 10/11</strong>, Xiaomi notebooks
+                        </span>
+                      </p>
+                    </div>
+                    <div className="hero-visual">
+                      <img
+                        src="/screenshots/app_panel_main.png"
+                        alt="miControl main panel showing CPU and GPU usage, battery status at 96% charging, and Silence, Balance and Turbo performance modes"
+                        width={966}
+                        height={699}
+                        loading="eager"
+                      />
+                    </div>
+                  </div>
+                </section>
 
         {/* ── What it does ─────────────────────────────────────────── */}
         <section className="section" id="features" aria-labelledby="features-title">
